@@ -1,8 +1,14 @@
-# Analysis
-`sifc_analysis` provides some code analysis prior to execution (or further translation). This is useful for experimenting with some traditional compiler backend algorithms, like CFG construction, SSA construction, optimizations, register allocation, and other fun things.
+# Sif's Control Flow Graph (CFG)
 
-## Control Flow Graph (CFG) Construction
-To enable further analysis, sif has to take its linear, three address bytecode and convert it into a valid [control flow graph](https://en.wikipedia.org/wiki/Control-flow_graph) (CFG). The resulting graph requires two major features:
+This document assumes some knowledge of the following topics:
+1. [Control Flow Graphs](https://en.wikipedia.org/wiki/Control-flow_graph)
+2. [Basic Blocks](https://en.wikipedia.org/wiki/Basic_block)
+3. [Three Address Code](https://en.wikipedia.org/wiki/Three-address_code)
+
+It might help to look at [sif's bytecode instructions](https://github.com/cjkenn/sif/blob/master/sifc_bytecode/README.md) as well (particularly `jmpt`, `jmpf`, and `jmpa`, since they are referenced below).
+
+## Construction
+To enable further analysis, sif has to take its linear, three address bytecode and convert it into a valid [control flow graph](https://en.wikipedia.org/wiki/Control-flow_graph). The resulting graph requires two major features:
 1. Instructions should be placed into [basic blocks](https://en.wikipedia.org/wiki/Basic_block), and blocks should be split correctly at the appropriate instructions.
 2. Edges should connect blocks where program control can flow from one block to another.
 
@@ -17,10 +23,12 @@ The following pseudocode illustrates this process:
 ```
 instrs <- []SifInstruction array of size n
 blocks <- []SifBlock
+current block <- blocks[0]
 for i <- 1 to n:
   if instrs[i].label != instrs[i-1].label:
     block <- new SifBlock containing instrs[i]
     append block to blocks list
+    current block <- block
   else:
     add instrs[i] to current block
 
@@ -33,10 +41,10 @@ for i <- 1 to n:
   else if instrs[i].label != instrs[i-1].label:
     add an edge from block instrs[i-1] to block instrs[i]
 ```
-The CFG construction code is located in [cfg.rs](https://github.com/cjkenn/sif/blob/master/sifc_analysis/src/cfg.rs#L37).
+The CFG construction implementation is located in [cfg.rs](https://github.com/cjkenn/sif/blob/master/sifc_analysis/src/cfg.rs#L37).
 
-### Potential Drawbacks
-One issue here is that blocks might be split too readily. For example, the bytecode compiler may generate instructions with labels that differ, but could actually be the same, at least from a control flow perspective. In this case, we create two blocks `a` and `b`, but the program always flows from `a` to `b`, which means we could actually get by with one block. Thus, this algorithm is not guaranteed to produce the minimum amount of blocks.
+## Drawbacks
+One issue here is that blocks might be split too readily. For example, the bytecode compiler may generate instructions with labels that differ, but could actually be the same, at least from a control flow perspective. In this case, we create two blocks `a` and `b`, but the program _always_ flows from `a` to `b`, which means we could actually do with one block. Thus, this algorithm is not guaranteed to produce the minimum amount of blocks.
 
 
 
