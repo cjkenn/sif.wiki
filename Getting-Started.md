@@ -2,12 +2,12 @@ The following steps are confirmed to work on Ubuntu 20.04. Rust works on windows
 
 ## Getting the code
 
-1. rust and the rust toolchain must be installed. The official installation instructions are [here](https://www.rust-lang.org/tools/install), but on a Unix-like system the fastest way to install is to run the following:
+rust and the rust toolchain must be installed. The official installation instructions are [here](https://www.rust-lang.org/tools/install), but on a Unix-like system the fastest way to install is to run the following:
 ```sh
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-2. Clone the sif repo:
+Clone the sif repo:
 ```sh
 git clone https://github.com/cjkenn/sif.git
 ```
