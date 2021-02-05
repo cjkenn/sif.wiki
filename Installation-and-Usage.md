@@ -63,4 +63,3 @@ OPTIONS:
     -H, --heap-size <heap-size>    Sets initial heap size [default: 100]
     -R, --reg-count <reg-count>    Sets the default virtual register count [default: 1024]
 ```
-Additional explanation is provide on the flags wiki page.
