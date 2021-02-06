@@ -56,4 +56,11 @@ for idx, val in g {
 # x = 6
 ```
 
+## Builtin functions
+There is a small stdlib of functions to use in sif. To call a std function, use the `@` token:
+```python
+var x = 10;
+@print(x); # 10
+```
+
 
