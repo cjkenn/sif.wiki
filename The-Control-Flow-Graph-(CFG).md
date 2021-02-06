@@ -56,4 +56,32 @@ for i <- 1 to n:
 The CFG construction implementation is located in [cfg.rs](https://github.com/cjkenn/sif/blob/master/sifc_analysis/src/cfg.rs#L37).
 
 ## Block Splitting
-One issue here is that blocks might be split too readily. For example, the bytecode compiler may generate instructions with labels that differ, but could actually be the same, at least from a control flow perspective. In this case, we create two blocks `a` and `b`, but the program _always_ flows from `a` to `b`, _and_ `b` is not a target from another block. This means we could actually do with one block. Thus, this algorithm is not guaranteed to produce the minimum amount of blocks.
+One issue here is that blocks might be split too readily. Consider the following program:
+```
+a:
+	 ldn y r0
+	 ldn x r1
+	 sub r0 r1 r2
+	 str r2 y
+b:
+	 nop
+	 incrr r1
+	 str r1 x
+	 gt r1 r2 r3
+	 jmpt r3 a
+```
+In this case, we create two blocks `a` and `b`, but the program _always_ flows from `a` to `b`, _and_ `b` is not a jump target from any other block. This means we could actually do with one block, `a`:
+```
+a:
+	 ldn y r0
+	 ldn x r1
+	 sub r0 r1 r2
+	 str r2 y
+	 nop
+	 incrr r1
+	 str r1 x
+	 gt r1 r2 r3
+	 jmpt r3 a
+```
+
+Note that this is mitigated by carefully choosing labels in the bytecode compiler, which makes this situation more rare. Nonetheless, the CFG construction algorithm is not guaranteed to produce the minimum amount of blocks, given any valid sequence of instructions.
