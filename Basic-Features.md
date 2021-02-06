@@ -16,7 +16,7 @@ var flo = 10.4;
 var b = false;
 ```
 
-Arrays and tables are also available. Arrays are really like vectors, and can grow dynamically. Tables are hashmaps, can can also grow dynamically. These can be declared as follows:
+Arrays and tables are also available. Arrays are really like vectors, and can grow dynamically. Tables are hashmaps, and can also grow dynamically. These can be declared as follows:
 
 ```python
 var arr = [1,2,3];
