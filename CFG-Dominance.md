@@ -56,12 +56,12 @@ The [idom_calc](https://github.com/cjkenn/sif/blob/master/sifc_analysis/src/dom.
 
 ## Dominance Frontiers
 From [wikipedia](https://en.wikipedia.org/wiki/Static_single_assignment_form), a dominance frontier is defined as:
-```
-a node B is in the dominance frontier of a node A if A does not strictly dominate B,
-but does dominate some immediate predecessor of B, or if node A is an immediate predecessor
-of B, and, since any node dominates itself, node A dominates itself, and as a result
-node A is in the dominance frontier of node B.
-```
+
+> a node B is in the dominance frontier of a node A if A does not strictly dominate B,
+> but does dominate some immediate predecessor of B, or if node A is an immediate predecessor
+> of B, and, since any node dominates itself, node A dominates itself, and as a result
+> node A is in the dominance frontier of node B.
+
 Even more informally, the dominance frontier of a block `b` indicates the subsequent blocks where dominance ends. That is, it contains the first blocks that are reachable from `b` that `b` _does not_ dominate, for each path on the CFG that leaves `b`.
 
 To compute dominance frontiers, we first identify join points in the CFG, where paths converge. When we find a block `b` at a join point, we examine the immediate predecessors of `b` for suitable dominance frontier blocks. If the predecessor block `p` is not an immediate dominator of `b`, we add `b` to the dominance frontier set for `p`. We continue this process for immediate predecessors of `p`, until we reach the immediate dominator of `b`. This algorithm is defined in [A Simple, Fast Dominance Algorithm](https://www.cs.rice.edu/~keith/EMBED/dom.pdf). The following pseudocode describes the steps, from Engineering A Compiler, 2nd Ed., pp.499:
