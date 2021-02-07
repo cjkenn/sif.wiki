@@ -57,9 +57,10 @@ The [idom_calc](https://github.com/cjkenn/sif/blob/master/sifc_analysis/src/dom.
 ## Dominance Frontiers
 From [wikipedia](https://en.wikipedia.org/wiki/Static_single_assignment_form), a dominance frontier is defined as:
 ```
-a node B is in the dominance frontier of a node A if A does not strictly dominate B, but does dominate some
-immediate predecessor of B, orif node A is an immediate predecessor of B, and, since any node dominates itself,
-node A dominates itself, and as a result node A is in the dominance frontier of node B.
+a node B is in the dominance frontier of a node A if A does not strictly dominate B,
+but does dominate someimmediate predecessor of B, orif node A is an immediate predecessor
+of B, and, since any node dominates itself, node A dominates itself, and as a result
+node A is in the dominance frontier of node B.
 ```
 Even more informally, the dominance frontier of a block `b` indicates the subsequent blocks where dominance ends. That is, it contains the first blocks that are reachable from `b` that `b` _does not_ dominate, for each path on the CFG that leaves `b`.
 
