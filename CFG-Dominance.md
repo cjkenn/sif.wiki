@@ -63,5 +63,19 @@ dominance frontier of node B.
 ```
 Even more informally, the dominance frontier of a block `b` indicates the subsequent blocks where dominance ends. That is, it contains the first blocks that are reachable from `b` that `b` _does not_ dominate, for each path on the CFG that leaves `b`.
 
-Dominance frontiers provide useful information for SSA construction.
+To compute dominance frontiers, we first identify join points in the CFG, where paths converge. When we find a block `b` at a join point, we examine the immediate predecessors of `b` for suitable dominance frontier blocks. If the predecessor block `p` is not an immediate dominator of `b`, we add `b` to the dominance frontier set for `p`. We continue this process for immediate predecessors of `p`, until we reach the immediate dominator of `b`. This algorithm is defined in [A Simple, Fast Dominance Algorithm](https://www.cs.rice.edu/~keith/EMBED/dom.pdf). The following pseudocode describes the steps, from Engineering A Compiler, 2nd Ed., pp.499:
+```
+for each block b in blocks:
+  b.dom_front <- {}
+
+for each block b in blocks:
+  if b.preds.length > 1:
+    for each pred p in b.preds:
+      runner <- p
+      while runner != b.idom:
+        runner.dom_front = runnder.dom_front union b
+        runner = runner.idom
+```
+
+sif implements this algorithm in the [dom_front_calc](https://github.com/cjkenn/sif/blob/master/sifc_analysis/src/dom.rs#L99) method.
 
