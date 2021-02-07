@@ -58,7 +58,7 @@ The [idom_calc](https://github.com/cjkenn/sif/blob/master/sifc_analysis/src/dom.
 From [wikipedia](https://en.wikipedia.org/wiki/Static_single_assignment_form), a dominance frontier is defined as:
 ```
 a node B is in the dominance frontier of a node A if A does not strictly dominate B,
-but does dominate someimmediate predecessor of B, orif node A is an immediate predecessor
+but does dominate some immediate predecessor of B, or if node A is an immediate predecessor
 of B, and, since any node dominates itself, node A dominates itself, and as a result
 node A is in the dominance frontier of node B.
 ```
